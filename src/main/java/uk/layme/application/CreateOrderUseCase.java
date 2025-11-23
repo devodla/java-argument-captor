@@ -14,7 +14,7 @@ public class CreateOrderUseCase {
         this.notificationGateway = notificationGateway;
     }
 
-    public void execute(String customerId, double amount) {
+    public Order execute(String customerId, double amount) {
         Order order = new Order(
                 generateOrderId(),
                 customerId,
@@ -23,6 +23,7 @@ public class CreateOrderUseCase {
 
         orderRepository.save(order);
         notificationGateway.sendOrderConfirmation(order);
+        return order;
     }
 
     private String generateOrderId() {
